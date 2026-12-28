@@ -720,7 +720,7 @@ if __name__ == "__main__":
         extra_metadata_in_explanation=True,
       llms={
         "default": GeneralLlm(
-            model="gemini/gemini-4-hydrogen",
+            model="gemini/gemini-helium",
             temperature=0.3,
             timeout=160,
             allowed_tries=1,
