@@ -125,7 +125,7 @@ class SpringTemplateBot2027(ForecastBot):
         1  # Set this to whatever works for your search-provider/ai-model rate limits
     )
     _concurrency_limiter = asyncio.Semaphore(_max_concurrent_questions)
-    _structure_output_validation_samples = 2
+    _structure_output_validation_samples = 1
 
     ##################################### RESEARCH #####################################
 
@@ -712,24 +712,24 @@ if __name__ == "__main__":
     # uncomment and edit to pin specific models.
     template_bot = SpringTemplateBot2027(
         research_reports_per_question=1,
-        predictions_per_research_report=5,
+        predictions_per_research_report=2,
         use_research_summary_to_forecast=False,
         publish_reports_to_metaculus=publish_to_metaculus,
         folder_to_save_reports_to=None,
         skip_previously_forecasted_questions=True,
         extra_metadata_in_explanation=True,
-        # llms={
-        #     "default": GeneralLlm(
-        #         model="openrouter/anthropic/claude-opus-5.5",
-        #         temperature=0.3,
-        #         timeout=160,
-        #         allowed_tries=2,
-        #     ),
-        #     "summarizer": "openrouter/anthropic/claude-haiku-5.5",
-        #     "researcher": "asknews/news-summaries",
-        #     "parser": "openrouter/anthropic/claude-haiku-5.5",
-        # },
-    )
+      llms={
+        "default": GeneralLlm(
+            model="gemini/gemini-4-hydrogen",
+            temperature=0.3,
+            timeout=160,
+            allowed_tries=1,
+        ),
+        "summarizer": "gemini/gemini-3.5-flash-lite",
+        "researcher": "keenable",
+        "parser": "gemini/gemini-3.5-flash-lite",
+    },
+   )
 
     # Per-mode tournament URL shown in the summary banner footer. These
     # piggyback on the forecasting_tools SDK constants and need updating
