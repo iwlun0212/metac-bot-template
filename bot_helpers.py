@@ -70,11 +70,11 @@ def check_environment(strict: bool = True) -> None:
 
     has_llm_key = any(
         _is_real_env(k)
-        for k in ("OPENROUTER_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY")
+        for k in ("GEMINI_API_KEY", "OPENROUTER_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY")
     )
     if not has_llm_key:
         problems.append(
-            "No LLM key set. Set OPENROUTER_API_KEY, OPENAI_API_KEY or "
+            "No LLM key set. Set GEMINI_API_KEY, OPENROUTER_API_KEY, OPENAI_API_KEY or "
             "ANTHROPIC_API_KEY (non-commercial bots with a proven track record (e.g. a "
             "top 5% MiniBench ranking) can apply for LLM credit grants each season "
             "while budget remains: "
